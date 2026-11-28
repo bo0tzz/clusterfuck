@@ -6,5 +6,5 @@ spec:
   interval: 1h
   url: oci://ghcr.io/zoriya/helm-charts/kyoo
   ref:
-    tag: "5.3.0"
-    digest: sha256:3a7181ed62d5045ac0955d4b180236800322e2100a1236998549a43084c98a95
+    tag: "5.4.0"
+    digest: sha256:f36f586e2837a2664369a69ad5f9f6ee7ba4aa94213b7039042dd7ef36242cab
