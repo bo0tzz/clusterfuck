@@ -46,7 +46,7 @@ spec:
           main:
             image:
               repository: ghcr.io/smp46/pingvin-share-x
-              tag: v2.1.1@sha256:7b3a70a6f016eb63dab0b7bda8431373fc8b0c5120a58d9572cb5ffdae241739
+              tag: v2.2.0@sha256:2daf5bc4ea85e29d9480d5e3d25412d66d9e195a5002740b6f766f0aa46ccf5a
             env:
               TZ: Europe/Amsterdam
               TRUST_PROXY: "true"
