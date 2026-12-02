@@ -7,4 +7,3 @@ resources:
   - namespace.yaml
   - ./eso-source/ks.yaml
   - ./kopia/ks.yaml
-  - ./restic/ks.yaml

@@ -32,7 +32,6 @@ spec:
     namespace: flux-system
   components:
     - ../../../../components/volsync
-    - ../../../../components/volsync-restic
   dependsOn:
     - name: share-pingvin-share-bucket
   postBuild:
