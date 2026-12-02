@@ -1,0 +1,20 @@
+---
+# The proxy holds an account-wide session token: only volsync movers may use it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: restic-proxy
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: restic-proxy
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/created-by: volsync
+      ports:
+        - port: 1434
+          protocol: TCP

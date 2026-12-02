@@ -1,0 +1,56 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: restic-proxy
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: restic-proxy
+    namespace: operators
+  values:
+    controllers:
+      main:
+        # repo auto-create is only deduplicated in-process
+        replicas: 1
+        strategy: Recreate
+        containers:
+          main:
+            image:
+              repository: ghcr.io/futo-org/backups/restic-proxy
+              tag: "v1.29.1@sha256:1d538284ba47ca352a6656b818aa53009a6f2dcff96dd2ac93ffa156a24b775f"
+            env:
+              RESTIC_PROXY_SMART_AUTO_REPOSITORY: "true"
+              RESTIC_PROXY_ALLOW_INSECURE_BEHAVIOUR: "true"
+            envFrom:
+              - secretRef:
+                  name: restic-proxy
+            securityContext:
+              runAsUser: 568
+              runAsGroup: 568
+              runAsNonRoot: true
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 1434
+              readiness: *probes
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 512Mi
+    defaultPodOptions:
+      priorityClassName: infra
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 1434
