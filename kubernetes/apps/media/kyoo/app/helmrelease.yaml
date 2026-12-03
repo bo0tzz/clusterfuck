@@ -23,9 +23,6 @@ spec:
         guestClaims: ""
         privatekey:
           existingSecret: kyoo-secret
-        apikeys:
-          scanner:
-            existingSecret: kyoo-secret
     contentdatabase:
       tmdb:
         existingSecret: kyoo-secret
