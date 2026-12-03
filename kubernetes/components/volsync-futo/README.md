@@ -6,14 +6,14 @@ Runs alongside the kopia `volsync` component, which still owns the app PVC and t
 
 ## Variables
 
-Shares the kopia component's variables so both back up the same PVC the same way.
+Shares the kopia component's variables so both back up the same PVC the same way, except the schedule, which is offset so the two don't snapshot the PVC at once.
 
 | var | required | default |
 | --- | --- | --- |
 | `APP` | yes | — |
 | `VOLSYNC_STORAGECLASS` | no | `ssd-block` |
 | `VOLSYNC_ACCESSMODES` | no | `ReadWriteOnce` |
-| `VOLSYNC_SCHEDULE` | no | `0 3 * * *` |
+| `VOLSYNC_FUTO_SCHEDULE` | no | `30 4 * * *` |
 | `VOLSYNC_CACHE_CAPACITY` | no | `2Gi` |
 | `VOLSYNC_COPY_METHOD` | no | `Snapshot` |
 | `VOLSYNC_PUID` / `VOLSYNC_PGID` | no | `568` (LSIO default) |

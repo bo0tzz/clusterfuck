@@ -8,7 +8,7 @@ metadata:
 spec:
   sourcePVC: ${APP}
   trigger:
-    schedule: ${VOLSYNC_SCHEDULE:=0 3 * * *}
+    schedule: ${VOLSYNC_FUTO_SCHEDULE:=30 4 * * *}
   restic:
     repository: ${APP}-volsync
     copyMethod: ${VOLSYNC_COPY_METHOD:=Snapshot}
