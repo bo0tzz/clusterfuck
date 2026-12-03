@@ -49,6 +49,7 @@ spec:
     namespace: flux-system
   components:
     - ../../../../../components/volsync
+    - ../../../../../components/volsync-futo
   dependsOn:
     - name: share-samba-config
     - name: share-samba-backup-bucket

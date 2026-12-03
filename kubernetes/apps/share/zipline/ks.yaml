@@ -33,6 +33,7 @@ spec:
   components:
     - ../../../../components/postgres-single
     - ../../../../components/volsync
+    - ../../../../components/volsync-futo
   dependsOn:
     - name: share-zipline-bucket
     - name: cnpg-barman-cloud

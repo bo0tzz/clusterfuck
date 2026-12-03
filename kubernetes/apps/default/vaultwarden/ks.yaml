@@ -33,6 +33,7 @@ spec:
   components:
     - ../../../../components/postgres
     - ../../../../components/volsync
+    - ../../../../components/volsync-futo
   dependsOn:
     - name: default-vaultwarden-bucket
     - name: cnpg-barman-cloud

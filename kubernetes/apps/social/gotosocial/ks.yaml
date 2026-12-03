@@ -33,6 +33,7 @@ spec:
   components:
     - ../../../../components/postgres
     - ../../../../components/volsync
+    - ../../../../components/volsync-futo
   dependsOn:
     - name: social-gotosocial-bucket
     - name: cnpg-barman-cloud

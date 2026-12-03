@@ -33,6 +33,7 @@ spec:
   components:
     - ../../../../components/postgres
     - ../../../../components/volsync
+    - ../../../../components/volsync-futo
   dependsOn:
     - name: zijleinde-openproject-bucket
     - name: cnpg-barman-cloud

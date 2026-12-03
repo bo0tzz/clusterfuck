@@ -15,6 +15,7 @@ spec:
     - ../../../../components/gpu
     - ../../../../components/bucket
     - ../../../../components/volsync
+    - ../../../../components/volsync-futo
   postBuild:
     substitute:
       APP: frigate

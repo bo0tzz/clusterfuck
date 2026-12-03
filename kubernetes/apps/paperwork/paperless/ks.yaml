@@ -47,6 +47,7 @@ spec:
   components:
     - ../../../../components/postgres
     - ../../../../components/volsync
+    - ../../../../components/volsync-futo
   dependsOn:
     - name: paperwork-paperless-bucket
     - name: paperwork-paperless-inbox
