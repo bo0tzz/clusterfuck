@@ -7,10 +7,12 @@ spec:
   chartRef:
     kind: OCIRepository
     name: futo-backups
-    namespace: media
+    namespace: backups
   values:
     controllers:
       main:
+        replicas: 2
+        strategy: RollingUpdate
         containers:
           main:
             image:
@@ -18,6 +20,11 @@ spec:
               tag: "v1.30.0@sha256:cc7212572955490eed73e61061ad5af3fdaa85579d913e16aae1ee64fc190004"
             env:
               TZ: Europe/Amsterdam
+              YUCCA_DATABASE_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: futo-backups-app
+                    key: uri
             securityContext:
               runAsUser: 568
               runAsGroup: 568
@@ -36,20 +43,30 @@ spec:
               readiness: *probes
             resources:
               requests:
-                cpu: 50m
-                memory: 512Mi
+                cpu: 10m
+                memory: 256Mi
               limits:
-                memory: 4Gi
+                memory: 1Gi
     defaultPodOptions:
       securityContext:
         fsGroup: 568
         fsGroupChangePolicy: OnRootMismatch
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: futo-backups
+              app.kubernetes.io/instance: futo-backups
     service:
       main:
         controller: main
         ports:
-          http:
+          api:
             port: 22676
+          restic:
+            port: 22677
     route:
       main:
         parentRefs:
@@ -63,17 +80,10 @@ spec:
                 port: 22676
     persistence:
       data:
-        existingClaim: futo-backups-data
+        type: emptyDir
         globalMounts:
           - path: /data
       cache:
-        existingClaim: futo-backups-cache
-        globalMounts:
-          - path: /cache
-      media:
-        existingClaim: media-library
-        globalMounts:
-          - path: /target/media-library
-            readOnly: true
+        type: emptyDir
       tmp:
         type: emptyDir
