@@ -9,3 +9,4 @@ components:
 resources:
   - namespace.yaml
   - ./futo-backups/ks.yaml
+  - ./volsync-futo-backups/ks.yaml

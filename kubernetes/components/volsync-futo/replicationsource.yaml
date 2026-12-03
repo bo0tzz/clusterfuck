@@ -1,0 +1,29 @@
+---
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: ${APP}-restic
+  annotations:
+    volsync-futo-backups.bo0tzz.me/enabled: "true"
+spec:
+  sourcePVC: ${APP}
+  trigger:
+    schedule: ${VOLSYNC_SCHEDULE:=0 3 * * *}
+  restic:
+    repository: ${APP}-volsync
+    copyMethod: ${VOLSYNC_COPY_METHOD:=Snapshot}
+    cacheCapacity: ${VOLSYNC_CACHE_CAPACITY:=2Gi}
+    cacheStorageClassName: ssd-block
+    cacheAccessModes: ["ReadWriteOnce"]
+    storageClassName: ${VOLSYNC_STORAGECLASS:=ssd-block}
+    accessModes: ["${VOLSYNC_ACCESSMODES:=ReadWriteOnce}"]
+    moverSecurityContext:
+      runAsUser: ${VOLSYNC_PUID:=568}
+      runAsGroup: ${VOLSYNC_PGID:=568}
+      fsGroup: ${VOLSYNC_PGID:=568}
+      fsGroupChangePolicy: OnRootMismatch
+    pruneIntervalDays: 14
+    retain:
+      daily: 7
+      weekly: 4
+      monthly: 3

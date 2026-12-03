@@ -1,0 +1,11 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: volsync-futo-backups
+spec:
+  interval: 1h
+  url: oci://ghcr.io/bo0tzz/charts/volsync-futo-backups
+  ref:
+    tag: 0.1.0
+    digest: sha256:29df04998a4e4f504a02519b06c3cfbdcc961d630ba2d3707d0ed46b8eea119e

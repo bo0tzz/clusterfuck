@@ -1,0 +1,15 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: volsync-futo-backups
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: volsync-futo-backups
+  interval: 1h
+  values:
+    clusterName: clusterfuck
+    passwordSecret: volsync-futo-backups
+    apiKeySecret: volsync-futo-backups
+    priorityClassName: infra
