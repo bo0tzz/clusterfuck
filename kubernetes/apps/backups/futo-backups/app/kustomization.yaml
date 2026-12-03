@@ -5,10 +5,3 @@ namespace: backups
 resources:
   - ./ocirepository.yaml
   - ./helmrelease.yaml
-patches:
-  - target:
-      group: postgresql.cnpg.io
-      kind: Cluster
-    patch: |-
-      - op: remove
-        path: /spec/bootstrap/recovery
