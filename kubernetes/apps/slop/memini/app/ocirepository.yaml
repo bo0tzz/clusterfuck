@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://registry.erwanleboucher.dev/eleboucher/charts/memini
   ref:
-    tag: v0.7.40
-    digest: sha256:a83726f946fa8a373f7d0d5f9858fe352ffc47ba72dd0a80bf384bbcbaf94a0d
+    tag: v0.7.41
+    digest: sha256:f87b71525350e794bee33c54d3b42d411a81b3c60fab055e6e35fce10402bc30
