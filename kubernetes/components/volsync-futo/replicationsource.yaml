@@ -4,7 +4,7 @@ kind: ReplicationSource
 metadata:
   name: ${APP}-restic
   annotations:
-    volsync-futo-backups.bo0tzz.me/enabled: "true"
+    backups.futo.tech/enabled: "true"
 spec:
   sourcePVC: ${APP}
   trigger:

@@ -5,7 +5,7 @@ metadata:
   name: volsync-futo-backups
 spec:
   interval: 1h
-  url: oci://ghcr.io/bo0tzz/charts/volsync-futo-backups
+  url: oci://ghcr.io/futo-org/charts/volsync-futo-backups
   ref:
-    tag: 0.1.0
-    digest: sha256:29df04998a4e4f504a02519b06c3cfbdcc961d630ba2d3707d0ed46b8eea119e
+    tag: 0.2.0
+    digest: sha256:d9f9c64944928ffbddaf4667970a70e0a1201cd3860fa5d3d4066592554d1850
