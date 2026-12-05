@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: git.sable.moe/sableclient/sable-next
-              tag: "26.12.1@sha256:516f3ceb5f8584b9727cd3dc89fbccf2c6939d108b8d8f32555e3252984f39ca"
+              tag: "26.12.2@sha256:0c8ed0a88be44b11e58595b4e8fab4f8fd205faa2f9532eb2154a26f6a96167d"
             probes:
               liveness: &probe
                 enabled: true
