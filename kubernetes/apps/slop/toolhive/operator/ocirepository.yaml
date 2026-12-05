@@ -1,0 +1,11 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: toolhive-operator
+spec:
+  interval: 1h
+  url: oci://ghcr.io/stacklok/toolhive/toolhive-operator
+  ref:
+    tag: 0.76.0
+    digest: sha256:aa154f65dce08122c97f8d19b82be4fb4b1d93f5b59001f492f00382318662af
