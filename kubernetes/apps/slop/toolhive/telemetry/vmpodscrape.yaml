@@ -8,4 +8,9 @@ spec:
     matchLabels:
       app.kubernetes.io/name: mcpserver
   podMetricsEndpoints:
-    - portNumber: 9464
+    # the metrics port isn't declared on the container
+    - port: http
+      relabelConfigs:
+        - sourceLabels: [__meta_kubernetes_pod_ip]
+          targetLabel: __address__
+          replacement: $1:9464
