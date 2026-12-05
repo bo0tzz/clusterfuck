@@ -1,0 +1,17 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPTelemetryConfig
+metadata:
+  name: victoria
+spec:
+  openTelemetry:
+    enabled: true
+    endpoint: victoria-traces-vt-single-server.monitoring.svc.cluster.local:10428/insert/opentelemetry
+    insecure: true
+    tracing:
+      enabled: true
+      samplingRate: "1.0"
+    useLegacyAttributes: false
+  # VictoriaTraces takes no OTLP metrics, so they're scraped instead
+  prometheus:
+    enabled: true
