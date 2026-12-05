@@ -95,6 +95,14 @@
       },
     },
     {
+      description: "ToolHive Group",
+      groupName: "toolhive",
+      matchPackageNames: ["/toolhive/"],
+      group: {
+        commitMessageTopic: "{{{groupName}}} group",
+      },
+    },
+    {
       groupName: "actions-runner-controller",
       matchDatasources: ["docker"],
       matchPackageNames: ["/actions-runner-controller-charts/"],
