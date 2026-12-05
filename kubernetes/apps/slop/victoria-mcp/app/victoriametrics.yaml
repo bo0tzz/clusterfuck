@@ -1,0 +1,43 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: victoriametrics
+spec:
+  image: ghcr.io/victoriametrics/mcp-victoriametrics:v1.22.0@sha256:d304060eaf2e104e6c90e6b68c71a0cac668b7c6aa9fedaa5b35023eaabbaa99
+  transport: streamable-http
+  mcpPort: 8080
+  groupRef:
+    name: observability
+  env:
+    - name: VM_INSTANCE_ENTRYPOINT
+      value: http://vmsingle-victoria-metrics-k8s-stack.monitoring.svc.cluster.local:8428
+    - name: VM_INSTANCE_TYPE
+      value: single
+    # upstream defaults + documentation (~500Mi in-memory index)
+    - name: MCP_DISABLED_TOOLS
+      value: export,flags,metric_relabel_debug,downsampling_filters_debug,retention_filters_debug,test_rules,documentation
+    - name: MCP_SERVER_MODE
+      value: http
+    - name: MCP_LISTEN_ADDR
+      value: :8080
+    - name: MCP_LOG_FORMAT
+      value: json
+  podTemplateSpec:
+    spec:
+      containers:
+        - name: mcp
+          livenessProbe:
+            httpGet:
+              path: /health/liveness
+              port: 8080
+          readinessProbe:
+            httpGet:
+              path: /health/readiness
+              port: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 256Mi

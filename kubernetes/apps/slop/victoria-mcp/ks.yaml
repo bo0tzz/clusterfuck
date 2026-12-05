@@ -5,9 +5,12 @@ metadata:
   name: victoria-mcp
 spec:
   dependsOn:
+    - name: toolhive-operator
     - name: victoria-metrics-k8s-stack
       namespace: monitoring
     - name: victoria-logs
+      namespace: monitoring
+    - name: victoria-traces
       namespace: monitoring
   interval: 1h
   path: ./kubernetes/apps/slop/victoria-mcp/app
