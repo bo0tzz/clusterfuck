@@ -9,6 +9,8 @@ spec:
   mcpPort: 8080
   groupRef:
     name: observability
+  telemetryConfigRef:
+    name: victoria
   env:
     - name: VL_INSTANCE_ENTRYPOINT
       value: http://victoria-logs-victoria-logs-single-server.monitoring.svc.cluster.local:9428
