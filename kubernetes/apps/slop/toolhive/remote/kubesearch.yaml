@@ -1,0 +1,10 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServerEntry
+metadata:
+  name: kubesearch
+spec:
+  remoteUrl: https://beta.kubesearch.dev/mcp
+  transport: streamable-http
+  groupRef:
+    name: remote

@@ -1,0 +1,45 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: victoriatraces
+spec:
+  image: ghcr.io/victoriametrics/mcp-victoriatraces:v1.6.0@sha256:067ee38742fcf3ff2614badc1195c55565863e2e88af04337eb161cb08ec69a3
+  transport: streamable-http
+  mcpPort: 8080
+  groupRef:
+    name: observability
+  env:
+    - name: VT_INSTANCE_ENTRYPOINT
+      value: http://victoria-traces-vt-single-server.monitoring.svc.cluster.local:10428
+    - name: MCP_SERVER_MODE
+      value: http
+    - name: MCP_LISTEN_ADDR
+      value: :8080
+    - name: MCP_LOG_FORMAT
+      value: json
+  podTemplateSpec:
+    spec:
+      containers:
+        - name: mcp
+          livenessProbe:
+            httpGet:
+              path: /health/liveness
+              port: 8080
+          readinessProbe:
+            httpGet:
+              path: /health/readiness
+              port: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 256Mi
+          # docs index is unpacked here; RO root would rebuild it in memory
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
