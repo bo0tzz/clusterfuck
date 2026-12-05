@@ -1,0 +1,11 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: toolhive-operator-crds
+spec:
+  interval: 1h
+  url: oci://ghcr.io/stacklok/toolhive/toolhive-operator-crds
+  ref:
+    tag: 0.76.0
+    digest: sha256:f6b1e893ce9e32987e682de5198d2f699c387cd6ebefc489688bdf4ea502ec5b

@@ -14,3 +14,4 @@ resources:
   - ./victoria-mcp/ks.yaml
   - ./sloppod/ks.yaml
   - ./litellm/ks.yaml
+  - ./toolhive/ks.yaml
