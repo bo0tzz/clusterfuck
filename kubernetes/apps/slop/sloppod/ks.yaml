@@ -36,6 +36,8 @@ spec:
     - name: sloppod-bucket
     - name: cnpg-barman-cloud
       namespace: operators
+    - name: grafana-operator
+      namespace: monitoring
   postBuild:
     substitute:
       APP: sloppod-db

@@ -18,3 +18,11 @@ spec:
         memory: 512Mi
       limits:
         memory: 2Gi
+    telemetry:
+      otlp:
+        metrics: http://vmsingle-victoria-metrics-k8s-stack.monitoring.svc:8428/opentelemetry/v1/metrics
+        logs: http://victoria-logs-victoria-logs-single-server.monitoring.svc:9428/insert/opentelemetry/v1/logs
+        traces: http://victoria-traces-vt-single-server.monitoring.svc:10428/insert/opentelemetry/v1/traces
+      metricsQuery: http://vmsingle-victoria-metrics-k8s-stack.monitoring.svc:8428
+      dashboards:
+        enabled: true

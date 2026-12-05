@@ -20,6 +20,15 @@ spec:
         secretKeyRef:
           name: litellm-db-app
           key: uri
+    - name: OTEL_EXPORTER
+      value: otlp_http
+    - name: OTEL_ENDPOINT
+      value: http://victoria-traces-vt-single-server.monitoring.svc:10428/insert/opentelemetry/v1/traces
+    - name: OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT
+      value: NO_CONTENT
+  callbacks:
+    callbacks:
+      - otel
   livenessProbe:
     httpGet:
       path: /health/liveliness
