@@ -15,3 +15,4 @@ resources:
   - ./sloppod/ks.yaml
   - ./litellm/ks.yaml
   - ./toolhive/ks.yaml
+  - ./osv-mcp/ks.yaml
