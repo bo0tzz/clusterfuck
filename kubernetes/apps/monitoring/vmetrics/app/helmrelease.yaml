@@ -277,6 +277,19 @@ spec:
             - targetLabel: job
               replacement: kubelet
 
+    kubeApiServer:
+      vmScrape:
+        spec:
+          # chart default restated (lists replace); /metrics outgrows 16MiB with our CRD count
+          endpoints:
+            - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+              port: https
+              scheme: https
+              tlsConfig:
+                caFile: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+                serverName: kubernetes
+              max_scrape_size: 32MiB
+
     kubeEtcd:
       endpoints:
         - 10.0.10.11
