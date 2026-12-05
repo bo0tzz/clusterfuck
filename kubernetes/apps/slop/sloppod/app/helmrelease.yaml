@@ -18,6 +18,9 @@ spec:
         memory: 512Mi
       limits:
         memory: 2Gi
+    toolhive:
+      namespaces:
+        - slop
     telemetry:
       otlp:
         metrics: http://vmsingle-victoria-metrics-k8s-stack.monitoring.svc:8428/opentelemetry/v1/metrics
