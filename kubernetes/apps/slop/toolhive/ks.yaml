@@ -43,3 +43,20 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: toolhive-telemetry
+spec:
+  dependsOn:
+    - name: toolhive-operator
+    - name: victoria-metrics-k8s-stack
+      namespace: monitoring
+  interval: 1h
+  path: ./kubernetes/apps/slop/toolhive/telemetry
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system

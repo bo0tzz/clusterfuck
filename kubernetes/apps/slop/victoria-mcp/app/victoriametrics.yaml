@@ -9,6 +9,8 @@ spec:
   mcpPort: 8080
   groupRef:
     name: observability
+  telemetryConfigRef:
+    name: victoria
   env:
     - name: VM_INSTANCE_ENTRYPOINT
       value: http://vmsingle-victoria-metrics-k8s-stack.monitoring.svc.cluster.local:8428
