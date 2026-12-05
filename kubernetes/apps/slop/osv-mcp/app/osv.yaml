@@ -1,0 +1,29 @@
+---
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: osv
+spec:
+  image: ghcr.io/stackloklabs/osv-mcp/server:0.2.1@sha256:480569fef607f85bc02217ffbf0c5b87a4cd38e2c20712b5a348a7386d0cfd03
+  transport: streamable-http
+  mcpPort: 8080
+  groupRef:
+    name: security
+  telemetryConfigRef:
+    name: victoria
+  podTemplateSpec:
+    spec:
+      containers:
+        - name: mcp
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 128Mi
