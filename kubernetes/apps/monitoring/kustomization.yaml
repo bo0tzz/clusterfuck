@@ -9,6 +9,7 @@ resources:
   - ./grafana/ks.yaml
   - ./vmetrics/ks.yaml
   - ./victoria-logs/ks.yaml
+  - ./victoria-traces/ks.yaml
   - ./metrics-server/ks.yaml
   - ./intel-xpumanager/ks.yaml
   - ./shelly-exporter/ks.yaml
