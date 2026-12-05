@@ -5,7 +5,7 @@ metadata:
   name: victoria-mcp
 spec:
   dependsOn:
-    - name: toolhive-operator
+    - name: toolhive-telemetry
     - name: victoria-metrics-k8s-stack
       namespace: monitoring
     - name: victoria-logs

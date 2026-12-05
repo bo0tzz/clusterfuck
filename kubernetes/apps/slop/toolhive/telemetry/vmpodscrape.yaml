@@ -1,0 +1,11 @@
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: toolhive-proxies
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mcpserver
+  podMetricsEndpoints:
+    - portNumber: 9464
