@@ -5,6 +5,7 @@ namespace: slop
 resources:
   - ./ocirepository.yaml
   - ./helmrelease.yaml
+  - ./database.yaml
   - ./httproute.yaml
   - ./securitypolicy.yaml
   - ./grafanadashboard.yaml

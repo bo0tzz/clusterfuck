@@ -1,0 +1,13 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: sloppod-db
+spec:
+  name: sloppod-db
+  owner: sloppod-db
+  cluster:
+    name: sloppod-db
+  extensions:
+    - name: vector
+      ensure: present

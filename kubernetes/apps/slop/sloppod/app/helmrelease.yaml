@@ -21,6 +21,10 @@ spec:
     toolhive:
       namespaces:
         - slop
+    embeddings:
+      url: http://ovms.slop.svc.cluster.local:8000/v3
+      model: Qwen3-Embedding-0.6B
+      dimensions: 1024
     telemetry:
       otlp:
         metrics: http://vmsingle-victoria-metrics-k8s-stack.monitoring.svc:8428/opentelemetry/v1/metrics
