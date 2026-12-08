@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://ghcr.io/home-operations/charts/kritika
   ref:
-    tag: "0.0.131"
-    digest: sha256:95d4dcfda45bd48dad8f4414e23bc9fbd34b84c4590540288b9b64fbfa136013
+    tag: "0.0.132"
+    digest: sha256:347c7798f79f3141e3e2aab2fe97c3a56d351052db725f0817f50f12c2509939
