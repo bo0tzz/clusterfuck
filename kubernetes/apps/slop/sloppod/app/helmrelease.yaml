@@ -29,6 +29,7 @@ spec:
     toolhive:
       namespaces:
         - slop
+    publicUrl: https://sloppod.bo0tzz.me
     embeddings:
       url: http://ovms.slop.svc.cluster.local:8000/v3
       model: Qwen3-Embedding-0.6B
