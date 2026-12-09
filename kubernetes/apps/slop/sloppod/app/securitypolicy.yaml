@@ -22,14 +22,6 @@ spec:
       - profile
       - email
       - offline_access
-    forwardAccessToken: true
     refreshToken: true
-  jwt:
-    providers:
-      - name: authentik
-        issuer: https://auth.bo0tzz.me/application/o/sloppod/
-        remoteJWKS:
-          uri: https://auth.bo0tzz.me/application/o/sloppod/jwks/
-        claimToHeaders:
-          - claim: preferred_username
-            header: X-Forwarded-User
+    forwardIDToken:
+      header: Authorization

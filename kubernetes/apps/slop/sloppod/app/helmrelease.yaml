@@ -26,6 +26,10 @@ spec:
         memory: 512Mi
       limits:
         memory: 2Gi
+    auth:
+      oidc:
+        issuer: https://auth.bo0tzz.me/application/o/sloppod/
+        audience: d4iabI8cgtlZ1xrrNMzTKLS7pKs4JLlDjQkWJjpr
     toolhive:
       namespaces:
         - slop
