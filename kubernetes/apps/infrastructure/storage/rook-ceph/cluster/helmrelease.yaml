@@ -228,4 +228,34 @@ spec:
       name: csi-ceph-filesystem
       isDefault: true
       deletionPolicy: Delete
-    cephObjectStores: []
+    cephObjectStores:
+      - name: ssd-object
+        spec:
+          metadataPool:
+            failureDomain: host
+            deviceClass: ssd
+            replicated:
+              size: 3
+          dataPool:
+            failureDomain: host
+            deviceClass: ssd
+            replicated:
+              size: 3
+          preservePoolsOnDelete: true
+          gateway:
+            port: 80
+            instances: 1
+            priorityClassName: system-cluster-critical
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+        storageClass:
+          enabled: true
+          name: ssd-bucket
+          reclaimPolicy: Delete
+          volumeBindingMode: Immediate
+          parameters:
+            region: us-east-1
