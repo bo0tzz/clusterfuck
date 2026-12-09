@@ -23,8 +23,6 @@ spec:
       refreshToken: __Host-RefreshToken
       oauthHmac: __Host-OauthHMAC
       oauthExpires: __Host-OauthExpires
-      oauthNonce: __Host-OauthNonce
-      codeVerifier: __Host-CodeVerifier
     scopes:
       - openid
       - profile
