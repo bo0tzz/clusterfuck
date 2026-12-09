@@ -13,6 +13,14 @@ spec:
     namespace: flux-system
   components:
     - ../../../../components/bucket
+  dependsOn:
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
+  healthCheckExprs:
+    - apiVersion: objectbucket.io/v1alpha1
+      kind: ObjectBucketClaim
+      current: status.phase == 'Bound'
+      failed: status.phase == 'Failed'
   postBuild:
     substitute:
       BUCKET: sloppod

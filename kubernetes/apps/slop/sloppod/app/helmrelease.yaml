@@ -13,6 +13,14 @@ spec:
       existingSecret: sloppod-db-app
     masterKey:
       existingSecret: sloppod-secret
+    blobs:
+      s3:
+        endpoint: http://rook-ceph-rgw-ssd-object.rook-ceph.svc
+        bucket: sloppod-blobs
+        pathStyle: true
+        existingSecret: sloppod-blobs
+        accessKeyIdKey: AWS_ACCESS_KEY_ID
+        secretAccessKeyKey: AWS_SECRET_ACCESS_KEY
     resources:
       requests:
         memory: 512Mi

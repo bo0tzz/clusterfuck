@@ -1,0 +1,14 @@
+---
+apiVersion: objectbucket.io/v1alpha1
+kind: ObjectBucketClaim
+metadata:
+  name: sloppod-blobs
+spec:
+  bucketName: sloppod-blobs
+  storageClassName: ssd-bucket
+  additionalConfig:
+    bucketLifecycle: |
+      {"Rules": [
+        {"ID": "health", "Status": "Enabled", "Filter": {"Prefix": "health/"}, "Expiration": {"Days": 1}},
+        {"ID": "shown", "Status": "Enabled", "Filter": {"Prefix": "shown/"}, "Expiration": {"Days": 30}}
+      ]}
