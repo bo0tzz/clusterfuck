@@ -46,3 +46,5 @@ spec:
       metricsQuery: http://vmsingle-victoria-metrics-k8s-stack.monitoring.svc:8428
       dashboards:
         enabled: true
+    previews:
+      domain: sloppod.bo0tzz.me

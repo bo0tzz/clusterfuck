@@ -17,6 +17,14 @@ spec:
       name: sloppod-oidc
     redirectURL: https://sloppod.bo0tzz.me/oauth2/callback
     logoutPath: /oauth2/sign_out
+    cookieNames:
+      accessToken: __Host-AccessToken
+      idToken: __Host-IdToken
+      refreshToken: __Host-RefreshToken
+      oauthHmac: __Host-OauthHMAC
+      oauthExpires: __Host-OauthExpires
+      oauthNonce: __Host-OauthNonce
+      codeVerifier: __Host-CodeVerifier
     scopes:
       - openid
       - profile
