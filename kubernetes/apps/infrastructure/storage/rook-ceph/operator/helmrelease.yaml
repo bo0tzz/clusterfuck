@@ -13,6 +13,7 @@ spec:
       enabled: true
 
     priorityClassName: system-cluster-critical
+    obcAllowAdditionalConfigFields: maxObjects,maxSize,bucketLifecycle
     csi:
       createCsiOperatorResources: true
     ceph-csi-operator:
