@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://ghcr.io/stacklok/toolhive/toolhive-operator
   ref:
-    tag: 0.78.0
-    digest: sha256:cd44b9be14e390c5c8eacc1ac0ebf412522088ac7a3106ed9e7831c99479a36c
+    tag: 0.78.1
+    digest: sha256:de29abca969e339a077d272a248b73097e560e7bf788050d43491a3ad5cbff46
