@@ -57,7 +57,7 @@ spec:
   values:
     image:
       repository: openproject/openproject
-      tag: "18.0.1-slim@sha256:8dc8ce665d08be13f30b9949aba683773941cffc3740e6edbd2da03252e3f3b3"
+      tag: "18.0.2-slim@sha256:b7c033ec2140c86cb069713729d0f3e8dc4ad343cedde0441621f315a2b2b8d6"
       imagePullPolicy: IfNotPresent
 
     ingress:
