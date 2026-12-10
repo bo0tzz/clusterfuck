@@ -50,3 +50,6 @@ spec:
       domain: sloppod.bo0tzz.me
     session:
       archiveAfter: 3d
+    toolStore:
+      enabled: true
+      storageClass: ssd-fs
