@@ -48,3 +48,5 @@ spec:
         enabled: true
     previews:
       domain: sloppod.bo0tzz.me
+    session:
+      archiveAfter: 3d
