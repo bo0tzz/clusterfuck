@@ -7,5 +7,5 @@ spec:
   interval: 15m
   url: oci://docker.io/envoyproxy/gateway-addons-helm
   ref:
-    tag: 1.10.0
-    digest: sha256:0fc755e89cb326803a8ad93b54e07fa15f531661ee4437e9e795d444998c5576
+    tag: 1.10.1
+    digest: sha256:10fdf4af3485e7dcc712687e5d0e0d31ed58ae50deca17dbf47b23c6bb4b35aa
