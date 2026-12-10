@@ -50,7 +50,6 @@ spec:
       domain: sloppod.bo0tzz.me
     session:
       archiveAfter: 3d
-    # The tool store (ADR 12) needs ReadWriteMany: the CephFS class.
     toolStore:
       enabled: true
       storageClass: ssd-fs
