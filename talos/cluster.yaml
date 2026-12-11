@@ -41,7 +41,7 @@ filesystem:
 ---
 apiVersion: v1alpha1
 kind: KubeletConfig
-image: ghcr.io/siderolabs/kubelet:v1.37.3@sha256:d837231da0e02845b07752a2d12d9bba5086afb8dc4850926862015dcdef8eea
+image: ghcr.io/siderolabs/kubelet:v1.37.4@sha256:fd044185da778d850533eb5b5c5ce0fde12c5265efea8b3f9857cc3c301cb87a
 defaultRuntimeSeccompProfileEnabled: true
 config:
   imageGCHighThresholdPercent: 60
