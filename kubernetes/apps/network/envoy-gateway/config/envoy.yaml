@@ -112,8 +112,12 @@ spec:
       # Envoy's own append is the only hop.
       remove:
         - X-Forwarded-For
+  connection:
+    bufferLimit: 2Mi
   http2:
     onInvalidMessage: TerminateStream
+    initialStreamWindowSize: 2Mi
+    initialConnectionWindowSize: 4Mi
   http3: {}
   tls:
     minVersion: "1.2"
