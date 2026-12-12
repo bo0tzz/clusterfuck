@@ -23,7 +23,7 @@ spec:
           main:
             image:
               repository: docker.io/superseriousbusiness/gotosocial
-              tag: "0.22.5@sha256:5dbacf3f9c768803217271f4bfe6f8f2b575212bf9519582b1b249ca69c424b3"
+              tag: "0.22.6@sha256:6bf55df3624400b791f33a18eceb4aa6405cefc1f2fdadd1b0092653fdc55aea"
             envFrom:
               - secretRef:
                   name: gotosocial-oidc
