@@ -7,7 +7,7 @@ spec:
   interval: 1h
   url: https://github.com/k8snetworkplumbingwg/multi-networkpolicy
   ref:
-    commit: a6d2c547f9f9dc756d285e7015fc32f7b6793f76
+    commit: c6d77dd6812a3b7a8558d834e68270b01521e3dd
   ignore: |
     /*
     !/scheme.yml
