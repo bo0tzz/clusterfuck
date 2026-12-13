@@ -48,8 +48,10 @@ spec:
         enabled: true
     previews:
       domain: sloppod.bo0tzz.me
+    priorityClassName: application
     session:
       archiveAfter: 3d
+      priorityClassName: batch
     toolStore:
       enabled: true
       storageClass: ssd-fs
