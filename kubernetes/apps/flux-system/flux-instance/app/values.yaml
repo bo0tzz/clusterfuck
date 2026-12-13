@@ -11,6 +11,7 @@ instance:
     url: "https://github.com/bo0tzz/clusterfuck.git"
     ref: "refs/heads/main"
     path: kubernetes/flux/cluster
+    interval: 1h
   commonMetadata:
     labels:
       app.kubernetes.io/name: flux
