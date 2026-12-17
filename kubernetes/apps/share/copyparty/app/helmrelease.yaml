@@ -24,7 +24,7 @@ spec:
           main:
             image:
               repository: ghcr.io/9001/copyparty-ac
-              tag: "1.20.29@sha256:3cc53208941692a1b88a32f2b3e2e49923648ea1212a95fa7a4c68a9fdd1d08c"
+              tag: "1.20.29@sha256:f1ca6cdf8455e579b3aa593067741d5a8dbfa5af27bafc5c2796a31afb8258ed"
             env:
               TZ: Europe/Amsterdam
               PYTHONUNBUFFERED: "1"
