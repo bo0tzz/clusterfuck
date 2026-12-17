@@ -41,8 +41,7 @@ spec:
       parameters:
         barmanObjectName: ${APP}
   postgresql:
-    extensions:
-      - name: pgvector
+    extensions: ${PG_EXTENSIONS:=[]}
     parameters:
       archive_timeout: 5min
     shared_preload_libraries:
