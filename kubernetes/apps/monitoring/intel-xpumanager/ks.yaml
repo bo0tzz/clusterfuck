@@ -6,7 +6,6 @@ metadata:
 spec:
   dependsOn:
     - name: prometheus-operator-crds
-    - name: grafana-instance
     - name: intel-gpu-resource-driver
       namespace: kube-system
   interval: 1h
