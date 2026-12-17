@@ -18,7 +18,7 @@ Optional with defaults: `PG_MAJOR` (18), `PG_EXTENSIONS`, `PG_STORAGE`, `PG_STOR
 
 The image comes from CNPG's `postgresql-minimal-trixie` ClusterImageCatalog; `PG_MAJOR` picks the major.
 
-`PG_EXTENSIONS` is a YAML list of catalog extensions, e.g. `"[{name: pgvector}]"`. The catalog only has extensions for 18+. Extensions it doesn't carry (vchord) need a patch with the full image, which replaces the list.
+`PG_EXTENSIONS` is a YAML list of catalog extensions, e.g. `"[{name: pgvector}, {name: vchord}]"`. The catalog only has extensions for 18+. We add vchord (from the [pgsty fork](https://github.com/pgsty/vchord)) to it in `operators/cnpg-catalog/ks.yaml`; it still needs `vchord.so` in `shared_preload_libraries`.
 
 ## Dependencies
 
@@ -27,7 +27,7 @@ The image comes from CNPG's `postgresql-minimal-trixie` ClusterImageCatalog; `PG
 
 ## Bootstrap modes
 
-The component ships with `bootstrap.initdb` **and** `bootstrap.recovery` both defined. CNPG's webhook only allows one, so every consumer **must** patch out the other. Pick one of the two modes below and add the matching patch to the app's `kustomization.yaml` `patches:` block (not Flux KS `spec.patches` — that gets clobbered by `cluster-apps`).
+The component ships with `bootstrap.initdb` **and** `bootstrap.recovery` both defined. CNPG's webhook only allows one, so every consumer **must** patch out the other. Pick one of the two modes below and add the matching patch to the app's `kustomization.yaml` `patches:` block (not Flux KS `spec.patches`: `cluster-apps` replaces those unless the KS carries the `clusterfuck.bo0tzz.me/own-patches` annotation).
 
 ### Fresh deploy (new database)
 

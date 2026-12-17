@@ -27,6 +27,17 @@ spec:
           retryInterval: 5m
           decryption:
             provider: sops
+      target:
+        group: kustomize.toolkit.fluxcd.io
+        kind: Kustomization
+    - # Default patches for child Kustomizations; this replaces their own
+      # spec.patches, so opt out with the annotation to keep yours
+      patch: |-
+        apiVersion: kustomize.toolkit.fluxcd.io/v1
+        kind: Kustomization
+        metadata:
+          name: _
+        spec:
           patches:
             - patch: |-
                 apiVersion: helm.toolkit.fluxcd.io/v2
@@ -79,3 +90,4 @@ spec:
       target:
         group: kustomize.toolkit.fluxcd.io
         kind: Kustomization
+        annotationSelector: "!clusterfuck.bo0tzz.me/own-patches"

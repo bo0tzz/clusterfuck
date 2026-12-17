@@ -168,4 +168,13 @@
       addLabels: ["renovate/github-release"],
     },
   ],
+  customManagers: [
+    {
+      description: "CNPG extension images (`image.reference`), which the kubernetes manager doesn't see",
+      customType: "regex",
+      managerFilePatterns: ["/\\.ya?ml$/"],
+      matchStrings: ["reference: (?<depName>[^\\s:@]+):(?<currentValue>[^\\s@]+)(@(?<currentDigest>sha256:[a-f0-9]+))?"],
+      datasourceTemplate: "docker",
+    },
+  ],
 }

@@ -14,6 +14,8 @@ apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: cnpg-catalog
+  annotations:
+    clusterfuck.bo0tzz.me/own-patches: "true"
 spec:
   interval: 1h
   path: ./image-catalogs-extensions
@@ -23,3 +25,27 @@ spec:
     name: cnpg-artifacts
   dependsOn:
     - name: cloudnative-pg
+  # Not in CNPG's catalog. Each `test` guards an index, so an upstream reshuffle fails loudly.
+  patches:
+    - target:
+        kind: ClusterImageCatalog
+        name: postgresql-minimal-trixie
+      patch: |-
+        - op: test
+          path: /spec/images/3/major
+          value: 18
+        - op: add
+          path: /spec/images/3/extensions/-
+          value:
+            name: vchord
+            image:
+              reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-18@sha256:4d9b1d96766b90ca7b81627f7487b1425661daa1cb701ce0e1d42eedd2ca5b32
+        - op: test
+          path: /spec/images/4/major
+          value: 19
+        - op: add
+          path: /spec/images/4/extensions/-
+          value:
+            name: vchord
+            image:
+              reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19@sha256:b153163e0c6d131f946849c9fb18b4e40bd5da375d83585a0bcc45af84c0893f
