@@ -49,7 +49,6 @@ spec:
   postBuild:
     substitute:
       APP: sloppod-db
-      PG_EXTENSIONS: "[{name: pgvector}]"
       BUCKET: sloppod
     substituteFrom:
       - kind: Secret

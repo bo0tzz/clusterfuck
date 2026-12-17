@@ -12,13 +12,13 @@ Required via `postBuild.substitute` (or substituteFrom):
 | `BUCKET` | per-app | name of the bucket Secret produced by the bucket component |
 | `BUCKET_NAME`, `BUCKET_ENDPOINT` | substituteFrom the bucket Secret | wired into ObjectStore |
 
-Optional with defaults: `PG_MAJOR` (18), `PG_EXTENSIONS`, `PG_STORAGE`, `PG_STORAGECLASS`, `PG_CPU_REQ`, `PG_MEM_REQ`, `PG_MEM_LIMIT`, `PG_SCHEDULE`, `PG_RETENTION`.
+Optional with defaults: `PG_MAJOR` (18), `PG_STORAGE`, `PG_STORAGECLASS`, `PG_CPU_REQ`, `PG_MEM_REQ`, `PG_MEM_LIMIT`, `PG_SCHEDULE`, `PG_RETENTION`.
 
 ## Image
 
 The image comes from CNPG's `postgresql-minimal-trixie` ClusterImageCatalog, pinned to a cloudnative-pg/artifacts commit that Renovate bumps. `PG_MAJOR` picks the major.
 
-`PG_EXTENSIONS` is a YAML list of catalog extensions, e.g. `"[{name: pgvector}]"`. The catalog only has extensions for 18+. Extensions it doesn't carry (vchord) need a patch with the full image, which replaces the list.
+pgvector is enabled from the catalog; the catalog only has extensions for 18+. Add others by appending to `/spec/postgresql/extensions`; ones it doesn't carry (vchord) need the full image.
 
 ## Dependencies
 
