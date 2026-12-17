@@ -36,8 +36,6 @@ spec:
     - name: default-memos-bucket
     - name: cnpg-barman-cloud
       namespace: operators
-    - name: cloudnative-pg-catalog
-      namespace: operators
   postBuild:
     substitute:
       APP: memos

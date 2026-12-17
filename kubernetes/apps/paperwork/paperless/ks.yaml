@@ -53,8 +53,6 @@ spec:
     - name: paperwork-paperless-inbox
     - name: cnpg-barman-cloud
       namespace: operators
-    - name: cloudnative-pg-catalog
-      namespace: operators
   postBuild:
     substitute:
       APP: paperless

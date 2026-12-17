@@ -11,24 +11,7 @@
   ignorePaths: ["**/*.sops.*", "**/upstream/**"],
   rebaseWhen: "conflicted",
   pinDigests: true,
-  customManagers: [
-    {
-      customType: "regex",
-      description: "CNPG image catalog, pinned to a commit of cloudnative-pg/artifacts (which has no tags)",
-      managerFilePatterns: ["/kubernetes/apps/operators/cloudnative-pg/catalog/kustomization\\.yaml$/"],
-      matchStrings: ["https://raw\\.githubusercontent\\.com/cloudnative-pg/artifacts/(?<currentDigest>[0-9a-f]{40})/"],
-      depNameTemplate: "cloudnative-pg/artifacts",
-      packageNameTemplate: "https://github.com/cloudnative-pg/artifacts",
-      currentValueTemplate: "main",
-      datasourceTemplate: "git-refs",
-    },
-  ],
   packageRules: [
-    {
-      description: "A catalog bump rolls every Postgres cluster, and artifacts' main moves daily; take it once a week",
-      matchDepNames: ["cloudnative-pg/artifacts"],
-      schedule: ["before 6am on monday"],
-    },
     {
       description: "GitHub's auto-merge would merge a bump whose vendir sync failed; Renovate's own automerge waits for a green branch",
       matchManagers: ["vendir"],

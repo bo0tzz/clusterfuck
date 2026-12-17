@@ -18,7 +18,3 @@ patches:
     patch: |-
       - op: remove
         path: /spec/bootstrap/recovery
-      - op: add
-        path: /spec/postgresql/extensions
-        value:
-          - name: pgvector

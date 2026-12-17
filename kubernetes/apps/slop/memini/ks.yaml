@@ -36,8 +36,6 @@ spec:
     - name: memini-bucket
     - name: cnpg-barman-cloud
       namespace: operators
-    - name: cloudnative-pg-catalog
-      namespace: operators
     - name: ovms
   postBuild:
     substitute:
