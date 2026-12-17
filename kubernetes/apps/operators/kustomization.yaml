@@ -8,6 +8,7 @@ resources:
   - ./agent-sandbox/ks.yaml
   - ./cloudnative-pg/ks.yaml
   - ./cnpg-barman-cloud/ks.yaml
+  - ./cnpg-catalog/ks.yaml
   - ./external-secrets/ks.yaml
   - ./samba-operator/ks.yaml
   - ./volsync/ks.yaml

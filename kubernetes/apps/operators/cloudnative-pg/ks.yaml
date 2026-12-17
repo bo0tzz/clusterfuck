@@ -12,33 +12,3 @@ spec:
     name: flux-system
     namespace: flux-system
   wait: true
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: cloudnative-pg-catalog
-spec:
-  interval: 1h
-  path: ./image-catalogs-extensions
-  prune: true
-  sourceRef:
-    kind: GitRepository
-    name: cnpg-artifacts
-  dependsOn:
-    - name: cloudnative-pg
----
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: GitRepository
-metadata:
-  name: cnpg-artifacts
-spec:
-  interval: 1h
-  url: https://github.com/cloudnative-pg/artifacts
-  ref:
-    branch: main
-    commit: ba3af0df596dddf1418090e086ddc32b025ac832
-  ignore: |
-    /*
-    !/image-catalogs-extensions/
-    /image-catalogs-extensions/*
-    !/image-catalogs-extensions/catalog-minimal-trixie.yaml
