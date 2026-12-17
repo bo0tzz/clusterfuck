@@ -18,7 +18,7 @@ Optional with defaults: `PG_MAJOR`, `PG_STORAGE`, `PG_STORAGECLASS`, `PG_CPU_REQ
 
 The Cluster takes its image from CNPG's official `postgresql-minimal-trixie` ClusterImageCatalog, pulled in by `kubernetes/apps/operators/cloudnative-pg/catalog/` at a pinned commit of cloudnative-pg/artifacts (Renovate bumps it weekly). `PG_MAJOR` picks the entry (default `18`); set it to pin an app to another major, e.g. `PG_MAJOR: "17"`. Changing the default moves every app that doesn't set it to a new major, which CNPG runs as an in-place major upgrade.
 
-Minimal images ship no extensions beyond contrib and only the `C` and `C.UTF-8` locales. Extensions in the catalog (`pgvector`, `postgis`, `pgaudit`, ...) are enabled by name under `/spec/postgresql/extensions`; others (e.g. `vchord`) need the full `image.reference` there. Add the library to `shared_preload_libraries` too if it needs preloading.
+Minimal images ship no extensions beyond contrib and only the `C` and `C.UTF-8` locales. Extensions listed in the selected major's catalog entry (for 18: `pgvector`, `postgis`, `pgaudit`, ...) are enabled by name under `/spec/postgresql/extensions`. The catalog only has extension entries from PG 18 on, so on an older `PG_MAJOR`, and for extensions it doesn't carry (e.g. `vchord`), give the full `image.reference` for that major there. Add the library to `shared_preload_libraries` too if it needs preloading.
 
 ## Dependencies
 
