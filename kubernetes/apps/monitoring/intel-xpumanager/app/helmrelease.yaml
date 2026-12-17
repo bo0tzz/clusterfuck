@@ -10,8 +10,6 @@ spec:
   interval: 1h
   values:
     image:
-      repository: ghcr.io/intel/xpumanager/xpumd
-      tag: v2.0.0-rc.0@sha256:8f020012f68888314402c0332a53718ace4ade9913476bbd125af89edb760a8b
       pullPolicy: IfNotPresent
     # Chart 2.0.0-rc.0: setting `resourcesOverride` replaces the entire `resources:` block,
     # including the DRA `claims:` ref the chart would otherwise add for `gpuAccess: dra`.
@@ -46,18 +44,8 @@ spec:
             processors: [intelxpustatus]
             exporters: [intelxpuinfo, prometheus]
   postRenderers:
-    # Chart 2.0.0-rc.0 has `appVersion: xpumd/v2.0.0-rc.0` (slash is invalid in label values),
-    # which it stamps into `app.kubernetes.io/version` on the 4 resources that carry the
-    # full label set. ResourceClaimTemplate/ServiceMonitor don't carry that label.
     - kustomize:
         patches:
-          - target:
-              kind: ^(ServiceAccount|ConfigMap|Service|DaemonSet)$
-              name: ^xpumd(-config)?$
-            patch: |
-              - op: replace
-                path: /metadata/labels/app.kubernetes.io~1version
-                value: 2.0.0-rc.0
           - target:
               kind: DaemonSet
               name: xpumd

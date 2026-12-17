@@ -6,6 +6,6 @@ metadata:
 spec:
   interval: 15m
   ref:
-    tag: 2.0.0-rc.0
-    digest: sha256:a4aa8fdfb2b30a8ab08143fafebdb168ed0899407eab92ad0ffca64c21138b9f
+    tag: 2.0.0
+    digest: sha256:482351d1d48ba77d8009a9df405019b12f8a4d7d0a6bba02620c3374a8987f0c
   url: oci://ghcr.io/intel/xpumanager/charts/xpumd
