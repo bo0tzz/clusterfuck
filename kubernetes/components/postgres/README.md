@@ -16,11 +16,14 @@ Optional with defaults: `PG_MAJOR`, `PG_STORAGE`, `PG_STORAGECLASS`, `PG_CPU_REQ
 
 ## Image
 
-The Cluster takes its image from the `postgresql` ClusterImageCatalog (`kubernetes/apps/operators/cloudnative-pg/catalog/`). `PG_MAJOR` picks the entry (default `18`); set it to pin an app to an older major, e.g. `PG_MAJOR: "17"`. Extensions defined in the catalog entry (e.g. `vchord`) are enabled by name alone under `/spec/postgresql/extensions`; their library still has to be added to `shared_preload_libraries` if it needs preloading.
+The Cluster takes its image from CNPG's official `postgresql-minimal-trixie` ClusterImageCatalog, pulled in by `kubernetes/apps/operators/cloudnative-pg/catalog/` at a pinned commit of cloudnative-pg/artifacts (Renovate bumps it weekly). `PG_MAJOR` picks the entry (default `18`); set it to pin an app to another major, e.g. `PG_MAJOR: "17"`. Changing the default moves every app that doesn't set it to a new major, which CNPG runs as an in-place major upgrade.
+
+Minimal images ship no extensions beyond contrib and only the `C` and `C.UTF-8` locales. Extensions in the catalog (`pgvector`, `postgis`, `pgaudit`, ...) are enabled by name under `/spec/postgresql/extensions`; others (e.g. `vchord`) need the full `image.reference` there. Add the library to `shared_preload_libraries` too if it needs preloading.
 
 ## Dependencies
 
 - bucket component must run first (this component `substituteFrom`s its Secret). Use the two-stage Flux KS pattern (`bo0kkeeper/ks.yaml` is the reference).
+- `cloudnative-pg-catalog` (namespace `operators`): `dependsOn` it, so the Cluster isn't applied before the image catalog exists.
 - `cnpg-barman-cloud` plugin: installed once cluster-wide. `dependsOn` is recommended because the ObjectStore is a `barmancloud.cnpg.io/v1` resource — without the CRD the whole KS apply fails until the plugin lands.
 
 ## Bootstrap modes

@@ -36,6 +36,8 @@ spec:
     - name: paperwork-bo0kkeeper-bucket
     - name: cnpg-barman-cloud
       namespace: operators
+    - name: cloudnative-pg-catalog
+      namespace: operators
   postBuild:
     substitute:
       APP: bo0kkeeper

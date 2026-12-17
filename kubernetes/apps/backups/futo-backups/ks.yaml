@@ -36,6 +36,8 @@ spec:
     - name: backups-futo-backups-bucket
     - name: cnpg-barman-cloud
       namespace: operators
+    - name: cloudnative-pg-catalog
+      namespace: operators
   postBuild:
     substitute:
       APP: futo-backups

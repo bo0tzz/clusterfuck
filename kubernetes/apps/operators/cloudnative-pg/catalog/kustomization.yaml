@@ -1,5 +1,6 @@
 ---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+# CNPG's official catalog (1.29+ format, with extension images). Renovate bumps the commit.
 resources:
-  - ./clusterimagecatalog.yaml
+  - https://raw.githubusercontent.com/cloudnative-pg/artifacts/ba3af0df596dddf1418090e086ddc32b025ac832/image-catalogs-extensions/catalog-minimal-trixie.yaml

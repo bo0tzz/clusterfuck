@@ -36,6 +36,8 @@ spec:
     - name: locplace-bucket
     - name: cnpg-barman-cloud
       namespace: operators
+    - name: cloudnative-pg-catalog
+      namespace: operators
   postBuild:
     substitute:
       APP: locplace
