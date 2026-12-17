@@ -39,6 +39,12 @@
       enabled: false,
     },
     {
+      description: "Each Postgres image catalog entry is pinned to its major; a new major is a new entry, added by hand",
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+    {
       description: "Flux Group",
       groupName: "flux",
       matchPackageNames: ["/\\bflux/"],

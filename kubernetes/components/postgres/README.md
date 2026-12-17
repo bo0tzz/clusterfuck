@@ -12,7 +12,11 @@ Required via `postBuild.substitute` (or substituteFrom):
 | `BUCKET` | per-app | name of the bucket Secret produced by the bucket component |
 | `BUCKET_NAME`, `BUCKET_ENDPOINT` | substituteFrom the bucket Secret | wired into ObjectStore |
 
-Optional with defaults: `PG_IMAGE`, `PG_STORAGE`, `PG_STORAGECLASS`, `PG_CPU_REQ`, `PG_MEM_REQ`, `PG_MEM_LIMIT`, `PG_SCHEDULE`, `PG_RETENTION`.
+Optional with defaults: `PG_MAJOR`, `PG_STORAGE`, `PG_STORAGECLASS`, `PG_CPU_REQ`, `PG_MEM_REQ`, `PG_MEM_LIMIT`, `PG_SCHEDULE`, `PG_RETENTION`.
+
+## Image
+
+The Cluster takes its image from the `postgresql` ClusterImageCatalog (`kubernetes/apps/operators/cloudnative-pg/catalog/`). `PG_MAJOR` picks the entry (default `18`); set it to pin an app to an older major, e.g. `PG_MAJOR: "17"`. Extensions defined in the catalog entry (e.g. `vchord`) are enabled by name alone under `/spec/postgresql/extensions`; their library still has to be added to `shared_preload_libraries` if it needs preloading.
 
 ## Dependencies
 

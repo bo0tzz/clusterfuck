@@ -1,0 +1,22 @@
+---
+# The one place Postgres images are set. Clusters pick an entry with
+# `imageCatalogRef.major` (the postgres component's PG_MAJOR) and enable
+# extensions by name under `postgresql.extensions`.
+apiVersion: postgresql.cnpg.io/v1
+kind: ClusterImageCatalog
+metadata:
+  name: postgresql
+spec:
+  images:
+    - major: 17
+      image: ghcr.io/cloudnative-pg/postgresql:17.11-standard-trixie
+    - major: 18
+      image: ghcr.io/cloudnative-pg/postgresql:18.4-standard-trixie
+      extensions:
+        - name: vchord
+          image:
+            reference: ghcr.io/tensorchord/vchord-scratch:pg18-v1.1.1
+          dynamic_library_path:
+            - /usr/lib/postgresql/18/lib
+          extension_control_path:
+            - /usr/share/postgresql/18/

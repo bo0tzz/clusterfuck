@@ -42,7 +42,7 @@ spec:
     substitute:
       APP: openproject
       BUCKET: openproject
-      PG_IMAGE: ghcr.io/cloudnative-pg/postgresql:17.11-standard-trixie
+      PG_MAJOR: "17"
       VOLSYNC_CAPACITY: 100Gi
       VOLSYNC_STORAGECLASS: ssd-fs
       VOLSYNC_ACCESSMODES: ReadWriteMany
