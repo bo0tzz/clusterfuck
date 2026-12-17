@@ -36,6 +36,7 @@ spec:
   url: https://github.com/cloudnative-pg/artifacts
   ref:
     branch: main
+    commit: ba3af0df596dddf1418090e086ddc32b025ac832
   ignore: |
     /*
     !/image-catalogs-extensions/
