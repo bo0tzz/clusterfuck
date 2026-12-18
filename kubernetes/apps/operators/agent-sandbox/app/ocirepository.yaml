@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://ghcr.io/home-operations/charts-mirror/agent-sandbox
   ref:
-    tag: 1.0.14
-    digest: sha256:3cf3dd74c297e4301afa50f83eab02b63fdb2e9af065f6991888bf01d9b4c81b
+    tag: 1.0.15
+    digest: sha256:a9295ffdc7913d6f8442bf329d3e7e83fc09c02cbc355ab70f38b6c3a02a6742
