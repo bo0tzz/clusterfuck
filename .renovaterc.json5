@@ -11,7 +11,32 @@
   ignorePaths: ["**/*.sops.*", "**/upstream/**"],
   rebaseWhen: "conflicted",
   pinDigests: true,
+  customDatasources: {
+    "cnpg-catalogs": {
+      description: "Newest commit on main that touches the catalogs we deploy, so unrelated commits to the artifacts repo don't open PRs",
+      defaultRegistryUrlTemplate: "https://api.github.com/repos/cloudnative-pg/artifacts/commits?sha=main&path=image-catalogs-extensions&per_page=1",
+      transformTemplates: [
+        '{"sourceUrl": "https://github.com/cloudnative-pg/artifacts", "releases": [{"version": "main", "digest": $[0].sha, "releaseTimestamp": $[0].commit.committer.date}]}',
+      ],
+    },
+  },
+  customManagers: [
+    {
+      customType: "regex",
+      description: "cnpg-artifacts GitRepository, looked up through the path-filtered cnpg-catalogs datasource",
+      managerFilePatterns: ["/kubernetes/apps/operators/cnpg-catalog/ks\\.yaml$/"],
+      matchStrings: ["branch: (?<currentValue>main)\\n\\s+commit: (?<currentDigest>[0-9a-f]{40})"],
+      depNameTemplate: "cnpg-artifacts",
+      datasourceTemplate: "custom.cnpg-catalogs",
+    },
+  ],
   packageRules: [
+    {
+      description: "The flux manager bumps cnpg-artifacts on every commit to the repo; the cnpg-catalogs custom manager tracks it instead",
+      matchManagers: ["flux"],
+      matchDepNames: ["cnpg-artifacts"],
+      enabled: false,
+    },
     {
       description: "GitHub's auto-merge would merge a bump whose vendir sync failed; Renovate's own automerge waits for a green branch",
       matchManagers: ["vendir"],
