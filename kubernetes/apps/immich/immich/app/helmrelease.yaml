@@ -120,7 +120,6 @@ spec:
                 tag: v4.0.0-openvino
               env:
                 GUNICORN_CMD_ARGS: "--no-control-socket"
-                MACHINE_LEARNING_MODEL_REVISION: v2
               resources:
                 claims:
                   - name: gpu
