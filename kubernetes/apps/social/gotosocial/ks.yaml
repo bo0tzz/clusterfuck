@@ -43,6 +43,7 @@ spec:
       APP: gotosocial
       BUCKET: gotosocial
       VOLSYNC_CAPACITY: 100Gi
+      VOLSYNC_CACHE_CAPACITY: 5Gi
       PG_STORAGE: 50Gi
     substituteFrom:
       - kind: Secret
