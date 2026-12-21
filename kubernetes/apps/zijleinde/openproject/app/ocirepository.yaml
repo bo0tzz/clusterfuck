@@ -7,8 +7,8 @@ spec:
   interval: 1h
   url: oci://ghcr.io/opf/helm-charts/openproject
   ref:
-    tag: "15.0.4"
-    digest: sha256:fbbf29a29305747860f7959014d9ca2e8b795c1d7b6766ce7a49d9041c74791d
+    tag: "15.0.5"
+    digest: sha256:1431ab4ee282dd349f392e5b9baf089eab715a4443c9140073d60b036170c0dc
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
