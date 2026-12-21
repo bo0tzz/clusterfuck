@@ -37,12 +37,13 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: sloppod-webhooks
+  name: sloppod-external
 spec:
   parentRefs:
     - name: envoy-external
       namespace: network
   hostnames:
+    - slop.bo0.tz
     - sloppod-github.bo0tzz.me
   rules:
     - matches:
