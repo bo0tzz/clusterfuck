@@ -44,7 +44,6 @@ spec:
       namespace: network
   hostnames:
     - slop.bo0.tz
-    - sloppod-github.bo0tzz.me
   rules:
     - matches:
         - path:
