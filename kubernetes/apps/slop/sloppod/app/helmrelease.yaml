@@ -34,6 +34,7 @@ spec:
       namespaces:
         - slop
     publicUrl: https://sloppod.bo0tzz.me
+    publishUrl: https://slop.bo0.tz
     embeddings:
       url: http://ovms.slop.svc.cluster.local:8000/v3
       model: Qwen3-Embedding-0.6B
