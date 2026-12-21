@@ -17,7 +17,7 @@ spec:
           main:
             image:
               repository: ghcr.io/futo-org/backups/standalone
-              tag: "v1.46.0@sha256:4c005f3465eead27aa0c64cd741ed478f8c16abff3e50b8c1c75018aeda66a75"
+              tag: "v1.47.0@sha256:fd6b6314d59e38921af6169d06f9b5be1285c9c900f0ad19e7e7afc7b3fed500"
             env:
               TZ: Europe/Amsterdam
               YUCCA_DATABASE_URL:
