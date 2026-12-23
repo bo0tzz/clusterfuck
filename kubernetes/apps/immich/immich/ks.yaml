@@ -41,6 +41,7 @@ spec:
   postBuild:
     substitute:
       APP: immich
+      PG_EXTENSIONS: "[{name: pgvector}, {name: vchord}]"
       BUCKET: immich
       VOLSYNC_CAPACITY: 1Ti
       VOLSYNC_STORAGECLASS: ssd-fs
