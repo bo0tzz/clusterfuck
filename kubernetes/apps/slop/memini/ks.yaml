@@ -40,6 +40,7 @@ spec:
   postBuild:
     substitute:
       APP: memini
+      PG_EXTENSIONS: "[{name: pgvector}, {name: vchord}]"
       BUCKET: memini
     substituteFrom:
       - kind: Secret

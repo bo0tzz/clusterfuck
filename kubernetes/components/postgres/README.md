@@ -16,9 +16,9 @@ Optional with defaults: `PG_MAJOR` (18), `PG_EXTENSIONS`, `PG_STORAGE`, `PG_STOR
 
 ## Image
 
-The image comes from CNPG's `postgresql-minimal-trixie` ClusterImageCatalog; `PG_MAJOR` picks the major.
+The image comes from the [home-operations](https://github.com/home-operations/cnpg-catalogs) `home-operations-minimal-trixie` ClusterImageCatalog; `PG_MAJOR` picks the major.
 
-`PG_EXTENSIONS` is a YAML list of catalog extensions, e.g. `"[{name: pgvector}]"`. The catalog only has extensions for 18+. Extensions it doesn't carry (vchord) need a patch with the full image, which replaces the list.
+`PG_EXTENSIONS` is a YAML list of catalog extensions, e.g. `"[{name: pgvector}, {name: vchord}]"`. The catalog only has extensions for 18+. Some need more settings in the Cluster, such as `vchord.so` in `shared_preload_libraries`; the catalog repo's `extensions/` files list them.
 
 ## Dependencies
 

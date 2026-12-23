@@ -13,6 +13,7 @@ spec:
       ensure: present
     - name: vchord
       ensure: present
+      version: "1.5.0"
     - name: earthdistance
       ensure: present
     - name: cube

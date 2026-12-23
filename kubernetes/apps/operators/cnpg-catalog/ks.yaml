@@ -1,14 +1,19 @@
 ---
 apiVersion: source.toolkit.fluxcd.io/v1
-kind: GitRepository
+kind: OCIRepository
 metadata:
-  name: cnpg-artifacts
+  name: cnpg-catalog
 spec:
   interval: 1h
-  url: https://github.com/cloudnative-pg/artifacts
+  url: oci://ghcr.io/home-operations/cnpg-catalogs/minimal-trixie
   ref:
-    branch: main
-    commit: 5ae6e301a7781fc1808a379ac510357ce7ce5be5
+    tag: latest
+    digest: sha256:b4e28c055bea945b039bd0fca23d6e9827bed18dc7c7aef2a31521bb85809e3d
+  verify:
+    provider: cosign
+    matchOIDCIdentity:
+      - issuer: ^https://token\.actions\.githubusercontent\.com$
+        subject: ^https://github\.com/home-operations/cnpg-catalogs/\.github/workflows/release\.yaml@refs/heads/main$
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -16,10 +21,9 @@ metadata:
   name: cnpg-catalog
 spec:
   interval: 1h
-  path: ./image-catalogs-extensions
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: cnpg-artifacts
+    kind: OCIRepository
+    name: cnpg-catalog
   dependsOn:
     - name: cloudnative-pg
