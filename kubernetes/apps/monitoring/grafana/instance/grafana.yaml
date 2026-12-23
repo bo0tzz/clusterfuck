@@ -7,7 +7,7 @@ metadata:
     dashboards: grafana
 spec:
   # renovate: datasource=docker depName=docker.io/grafana/grafana
-  version: 13.4.0
+  version: 13.4.1
   config:
     server:
       root_url: https://monitoring.zijlein.de
