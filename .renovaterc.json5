@@ -13,6 +13,11 @@
   pinDigests: true,
   packageRules: [
     {
+      description: "A new vchord in the catalog needs the vchord version in the immich and memini Database resources bumped in the same PR, or immich won't start",
+      matchPackageNames: ["ghcr.io/home-operations/cnpg-catalogs/minimal-trixie"],
+      automerge: false,
+    },
+    {
       description: "GitHub's auto-merge would merge a bump whose vendir sync failed; Renovate's own automerge waits for a green branch",
       matchManagers: ["vendir"],
       platformAutomerge: false,
