@@ -59,3 +59,26 @@ spec:
     kube:
       namespaceSelector: kubernetes.io/metadata.name
       cluster: true
+      extraRules:
+        read:
+          - apiGroups:
+              - helm.toolkit.fluxcd.io
+              - kustomize.toolkit.fluxcd.io
+              - source.toolkit.fluxcd.io
+              - notification.toolkit.fluxcd.io
+              - postgresql.cnpg.io
+              - barmancloud.cnpg.io
+              - ceph.rook.io
+            resources: ["*"]
+            verbs: [get, list, watch]
+        # Flux's controllers apply these with their own cluster-wide rights, so patch on them reaches the whole cluster.
+        write:
+          - apiGroups: [helm.toolkit.fluxcd.io]
+            resources: [helmreleases]
+            verbs: [patch]
+          - apiGroups: [kustomize.toolkit.fluxcd.io]
+            resources: [kustomizations]
+            verbs: [patch]
+          - apiGroups: [source.toolkit.fluxcd.io]
+            resources: [gitrepositories, ocirepositories, helmrepositories, helmcharts]
+            verbs: [patch]
