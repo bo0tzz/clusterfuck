@@ -59,4 +59,3 @@ spec:
     kube:
       namespaceSelector: kubernetes.io/metadata.name
       cluster: true
-      upstream: 127.0.0.1:7445
