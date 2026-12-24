@@ -6,5 +6,4 @@ resources:
   - ocirepository.yaml
   - helmrelease.yaml
   - rbac.yaml
-  - netpol.yaml
   - github-runner-auth.sops.yaml

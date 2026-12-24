@@ -9,6 +9,11 @@ spec:
     kind: OCIRepository
     name: aur-operator
   values:
+    buildProfiles:
+      x86-64:
+        resources:
+          limits:
+            memory: 8Gi
     route:
       enabled: true
       hostname: aur.bo0tzz.me
