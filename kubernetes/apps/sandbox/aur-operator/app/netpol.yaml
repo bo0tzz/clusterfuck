@@ -1,0 +1,17 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: aur-operator-builder-to-publisher
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: aur-operator-builder
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: aur-operator-publisher
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
