@@ -71,7 +71,6 @@ spec:
               - ceph.rook.io
             resources: ["*"]
             verbs: [get, list, watch]
-        # Flux's controllers apply these with their own cluster-wide rights, so patch on them reaches the whole cluster.
         write:
           - apiGroups: [helm.toolkit.fluxcd.io]
             resources: [helmreleases]
