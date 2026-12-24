@@ -56,3 +56,6 @@ spec:
     toolStore:
       enabled: true
       storageClass: ssd-fs
+    kube:
+      namespaceSelector: kubernetes.io/metadata.name
+      cluster: true
