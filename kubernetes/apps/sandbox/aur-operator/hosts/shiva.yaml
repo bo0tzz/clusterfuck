@@ -1,0 +1,6 @@
+---
+apiVersion: aur-operator.bo0tzz.me/v1alpha1
+kind: Host
+metadata:
+  name: shiva
+spec: {}
