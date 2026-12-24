@@ -41,8 +41,12 @@ spec:
       message: sloppod sessions may change only reconcile.fluxcd.io annotations
     - expression: >-
         (has(object.metadata.labels) ? object.metadata.labels : {}) ==
-        (has(oldObject.metadata.labels) ? oldObject.metadata.labels : {})
-      message: sloppod sessions may not change labels
+        (has(oldObject.metadata.labels) ? oldObject.metadata.labels : {}) &&
+        (has(object.metadata.ownerReferences) ? object.metadata.ownerReferences : []) ==
+        (has(oldObject.metadata.ownerReferences) ? oldObject.metadata.ownerReferences : []) &&
+        (has(object.metadata.finalizers) ? object.metadata.finalizers : []) ==
+        (has(oldObject.metadata.finalizers) ? oldObject.metadata.finalizers : [])
+      message: sloppod sessions may not change labels, owner references or finalizers
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
