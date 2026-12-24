@@ -1,0 +1,10 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: aur-operator
+spec:
+  interval: 1h
+  url: oci://ghcr.io/bo0tzz/charts/aur-operator
+  ref:
+    tag: "0.1.0"

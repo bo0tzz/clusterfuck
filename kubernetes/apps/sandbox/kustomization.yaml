@@ -6,3 +6,4 @@ namespace: sandbox
 resources:
   - namespace.yaml
   - ./actions-runner/ks.yaml
+  - ./aur-operator/ks.yaml

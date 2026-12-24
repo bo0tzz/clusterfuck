@@ -1,0 +1,22 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: aur-operator
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: aur-operator
+  values:
+    route:
+      enabled: true
+      hostname: aur.bo0tzz.me
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
+    publisher:
+      persistence:
+        size: 50Gi
+        storageClassName: ssd-fs
