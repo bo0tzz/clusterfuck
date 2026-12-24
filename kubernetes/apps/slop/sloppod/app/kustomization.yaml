@@ -8,6 +8,7 @@ resources:
   - ./database.yaml
   - ./httproute.yaml
   - ./securitypolicy.yaml
+  - ./flux-policy.yaml
   - ./grafanadashboard.yaml
   - ./secret.sops.yaml
   - ./oidc-secret.sops.yaml

@@ -59,3 +59,33 @@ spec:
     kube:
       namespaceSelector: kubernetes.io/metadata.name
       cluster: true
+      extraRules:
+        read:
+          - apiGroups:
+              - helm.toolkit.fluxcd.io
+              - kustomize.toolkit.fluxcd.io
+              - source.toolkit.fluxcd.io
+              - notification.toolkit.fluxcd.io
+              - fluxcd.controlplane.io
+              - gateway.networking.k8s.io
+              - gateway.envoyproxy.io
+              - volsync.backube
+              - agents.x-k8s.io
+              - extensions.agents.x-k8s.io
+              - tuppr.home-operations.com
+              - aur-operator.bo0tzz.me
+              - postgresql.cnpg.io
+              - barmancloud.cnpg.io
+              - ceph.rook.io
+            resources: ["*"]
+            verbs: [get, list, watch]
+        write:
+          - apiGroups: [helm.toolkit.fluxcd.io]
+            resources: [helmreleases]
+            verbs: [patch]
+          - apiGroups: [kustomize.toolkit.fluxcd.io]
+            resources: [kustomizations]
+            verbs: [patch]
+          - apiGroups: [source.toolkit.fluxcd.io]
+            resources: [gitrepositories, ocirepositories, helmrepositories, helmcharts]
+            verbs: [patch]
