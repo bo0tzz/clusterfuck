@@ -7,7 +7,6 @@ get different layers:
 | Layer                    | Applies to                                                          |
 | ------------------------ | ------------------------------------------------------------------- |
 | `cluster.yaml`           | every node                                                          |
-| `seccomp.yaml`           | every node: Localhost seccomp profiles, written to `/var/lib/kubelet/seccomp/profiles/` |
 | `controlplane.yaml`      | control-plane nodes                                                 |
 | `talsecret.sops.yaml`    | the `talosctl gen secrets` bundle, reshaped into a patch: `secrets.yq` for control planes, `secrets-worker.yq` (no CA keys, etcd, service-account or aggregator secrets) for workers |
 | `nodes/<node>.yaml`      | one node: `machine.type`, install disk and image, hostname, link alias, address |
