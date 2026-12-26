@@ -38,7 +38,7 @@ spec:
                 server:
                   listen: ":7777"
                 broadcast:
-                  address: "VLAN10_BROADCAST"
+                  address: "192.168.127.255"
                 ping:
                   privileged: false
             securityContext:
