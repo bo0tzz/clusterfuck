@@ -1,0 +1,14 @@
+---
+apiVersion: k8s.cni.cncf.io/v1beta1
+kind: MultiNetworkPolicy
+metadata:
+  name: wol-vlan10-deny-ingress
+  annotations:
+    k8s.v1.cni.cncf.io/policy-for: automation/vlan10
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: wol
+  policyTypes:
+    - Ingress
+  ingress: []
