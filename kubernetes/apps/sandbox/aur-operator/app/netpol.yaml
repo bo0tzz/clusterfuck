@@ -39,3 +39,7 @@ spec:
         - ports:
             - port: "10428"
               protocol: TCP
+          rules:
+            http:
+              - method: POST
+                path: /insert/opentelemetry/v1/traces
