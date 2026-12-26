@@ -34,7 +34,6 @@ spec:
                 machines:
                   - name: pc
                     mac: "38:05:25:31:58:ff"
-                    ip: "PC_IP"
                 server:
                   listen: ":7777"
                 broadcast:

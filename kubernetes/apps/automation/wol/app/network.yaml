@@ -16,7 +16,7 @@ spec:
           "ipam": {
             "type": "static",
             "addresses": [
-              { "address": "WOL_ADDRESS" }
+              { "address": "192.168.0.5/17" }
             ]
           }
         }
