@@ -1,0 +1,70 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: wol
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: wol
+  values:
+    defaultPodOptions:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: vlan10
+      securityContext:
+        runAsUser: 65532
+        runAsGroup: 65532
+        runAsNonRoot: true
+        sysctls:
+          - name: net.ipv4.ping_group_range
+            value: "65532 65532"
+    controllers:
+      main:
+        strategy: Recreate
+        containers:
+          main:
+            image:
+              repository: ghcr.io/trugamr/wol
+              tag: "0.3.0@sha256:ba2df1879f0fa945b767bdf6790c01a18bc7966b2a21b473ce0c284f030fbccb"
+            args:
+              - serve
+            env:
+              WOL_CONFIG: |
+                machines:
+                  - name: pc
+                    mac: "38:05:25:31:58:ff"
+                    ip: "PC_IP"
+                server:
+                  listen: ":7777"
+                broadcast:
+                  address: "VLAN10_BROADCAST"
+                ping:
+                  privileged: false
+            securityContext:
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+            resources:
+              requests:
+                cpu: 5m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 7777
+    route:
+      main:
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        hostnames:
+          - wol.bo0tzz.me
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: 7777

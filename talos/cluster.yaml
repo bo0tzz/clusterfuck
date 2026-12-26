@@ -509,6 +509,14 @@ parent: trunk
 up: true
 ---
 apiVersion: v1alpha1
+kind: VLANConfig
+name: trunk.10
+vlanID: 10
+vlanMode: 802.1q
+parent: trunk
+up: true
+---
+apiVersion: v1alpha1
 kind: VolumeConfig
 name: EPHEMERAL
 provisioning:
