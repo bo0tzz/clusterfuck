@@ -15,3 +15,31 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: aur-operator-to-victoria-traces
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values:
+          - aur-operator-controller
+          - aur-operator-publisher
+          - aur-operator-builder
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: monitoring
+            app.kubernetes.io/name: vt-single
+            app.kubernetes.io/instance: victoria-traces
+      toPorts:
+        - ports:
+            - port: "10428"
+              protocol: TCP
+          rules:
+            http:
+              - method: POST
+                path: /insert/opentelemetry/v1/traces

@@ -25,3 +25,19 @@ spec:
       persistence:
         size: 50Gi
         storageClassName: ssd-fs
+    metrics:
+      vmServiceScrape:
+        enabled: true
+      prometheusRule:
+        enabled: true
+    telemetry:
+      logFormat: json
+      otlpEndpoint: http://victoria-traces-vt-single-server.monitoring.svc:10428/insert/opentelemetry
+    dashboards:
+      grafanaDashboard:
+        enabled: true
+        instanceSelector:
+          matchLabels:
+            dashboards: grafana
+        allowCrossNamespaceImport: true
+        folder: aur-operator
