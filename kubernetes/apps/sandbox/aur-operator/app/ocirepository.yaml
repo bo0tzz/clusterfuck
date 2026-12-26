@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://ghcr.io/bo0tzz/charts/aur-operator
   ref:
-    tag: "0.3.0"
-    digest: sha256:41b23293b249410575f25428787b818472e883da13cbda66ab422f668ea6bbe9
+    tag: "0.3.1"
+    digest: sha256:81f9c1200914d1d264f0bbfd1d66c4b98d01ffdce302938e26f8f65bd2972f6a
