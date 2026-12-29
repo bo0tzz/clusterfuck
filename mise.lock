@@ -271,49 +271,49 @@ checksum = "sha256:b2cba65f8ec3de4f35ce499a1ea09774568cf8bca1b61569ef52bc67c5b8f
 url = "https://get.helm.sh/helm-v4.3.3-windows-amd64.tar.gz"
 
 [[tools.helmfile]]
-version = "1.9.0"
+version = "1.10.0"
 backend = "packslip:github.com/helmfile/helmfile"
-specifiers = ["1.9.0"]
+specifiers = ["1.10.0"]
 
 [tools.helmfile."platforms.linux-arm64"]
-checksum = "sha256:4cc00f45bfab617804d442c157e9c1cf302ec762508316d2108e501717390aec"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_linux_arm64.tar.gz"
+checksum = "sha256:f285ef38633312679edd3c6d9ece29ee67c3b8fb6d7a86dcc71d40e785aaaade"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.10.0/helmfile_1.10.0_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
 [tools.helmfile."platforms.linux-arm64-musl"]
-checksum = "sha256:4cc00f45bfab617804d442c157e9c1cf302ec762508316d2108e501717390aec"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_linux_arm64.tar.gz"
+checksum = "sha256:f285ef38633312679edd3c6d9ece29ee67c3b8fb6d7a86dcc71d40e785aaaade"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.10.0/helmfile_1.10.0_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
 [tools.helmfile."platforms.linux-x64"]
-checksum = "sha256:8508bb7791ec5e934810f41f5d4919677819723499153245d182294c103ba563"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_linux_amd64.tar.gz"
+checksum = "sha256:e8fe9285ef030a569ac144d70a6c87611d32245fda64215e1da254b0736022df"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.10.0/helmfile_1.10.0_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
 [tools.helmfile."platforms.linux-x64-musl"]
-checksum = "sha256:8508bb7791ec5e934810f41f5d4919677819723499153245d182294c103ba563"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_linux_amd64.tar.gz"
+checksum = "sha256:e8fe9285ef030a569ac144d70a6c87611d32245fda64215e1da254b0736022df"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.10.0/helmfile_1.10.0_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
 [tools.helmfile."platforms.macos-arm64"]
-checksum = "sha256:eee45bd3013589dbb2fcff023644e95e9337c16cab5677ab506838a5444cec69"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_darwin_arm64.tar.gz"
+checksum = "sha256:1e1642da7bd55a5980c3f07c77c7696cd265e8bec96725d0f12b613f74001057"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.10.0/helmfile_1.10.0_darwin_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
 [tools.helmfile."platforms.macos-x64"]
-checksum = "sha256:fed2015b33ad877f6486f5fd1d060767605cffaa9026c13bbcdabc9f223d70d0"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_darwin_amd64.tar.gz"
+checksum = "sha256:0b0725e19713dfc93ec25e5836b084b3521a7d0c8cde6153157e64efb1eb0a03"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.10.0/helmfile_1.10.0_darwin_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
 [tools.helmfile."platforms.windows-x64"]
-checksum = "sha256:433ea893f7f15a7a773b42d4c59e213fecc72ce8e422621b6a995a7a960f354d"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.9.0/helmfile_1.9.0_windows_amd64.tar.gz"
+checksum = "sha256:3ba7300253c79694d488276d13643bb751c5e99ae30050824adb81281683b20c"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.10.0/helmfile_1.10.0_windows_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
