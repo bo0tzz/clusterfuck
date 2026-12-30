@@ -1,5 +1,5 @@
 [tools]
-flux2 = "2.10.1"
+flux2 = "2.10.2"
 gh = "2.108.0"
 kubectl = "1.37.4"
 talosctl = "1.14.9"
