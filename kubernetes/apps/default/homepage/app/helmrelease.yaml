@@ -16,7 +16,7 @@ spec:
           main:
             image:
               repository: ghcr.io/bo0tzz/homepage
-              tag: main@sha256:2d63b6f34608ff9c550a15c8ea59fb397973fe1bccf360299d803810490e0858
+              tag: main@sha256:c1339f9f33bed0e9a9d08fd9fd763959eb702aa261190345699a3110cd9fa1b6
               pullPolicy: Always
             securityContext:
               readOnlyRootFilesystem: true
