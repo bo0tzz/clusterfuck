@@ -18,7 +18,7 @@ spec:
           main:
             image:
               repository: ghcr.io/bo0tzz/labelabelabel
-              tag: 0.1.1@sha256:a56559da2802bd72a1a45315bbfdc52e63380e4158f8294ce1b16e26670f697c
+              tag: 0.1.2@sha256:6c181705f0618f59661848f4eb26e8ee50b00e62627c746b5ebc09c65475816d
             env:
               PRINTER_HOST: 192.168.178.109
             probes:
