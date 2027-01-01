@@ -8,7 +8,7 @@ spec:
   url: oci://ghcr.io/home-operations/cnpg-catalogs/minimal-trixie
   ref:
     tag: latest
-    digest: sha256:b4e28c055bea945b039bd0fca23d6e9827bed18dc7c7aef2a31521bb85809e3d
+    digest: sha256:038373229a44a3c93d754386f87e05f27028e70024804a2d73e6769beb06ba7f
   verify:
     provider: cosign
     matchOIDCIdentity:
